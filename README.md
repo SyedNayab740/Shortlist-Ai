@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shortlist AI
 
-## Getting Started
+Shortlist AI is a full-stack SaaS resume analysis app for job seekers. It uses
+Next.js, Tailwind CSS, and Firebase-ready client persistence.
 
-First, run the development server:
+## Features
+
+- Premium dark SaaS homepage
+- Resume upload and target-role form
+- Server-side weighted resume scoring rubric
+- Score results dashboard with evidence, metrics, and rewrite examples
+- Responsive pricing page
+- Stripe Checkout-ready subscription flow
+- Privacy policy and trust center pages
+- SEO metadata, sitemap, robots, and structured data
+- Privacy-friendly Plausible or Google Analytics tracking hooks
+- Firebase Storage and Firestore integration hooks
+- Vercel deployment config
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Firebase Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in your Firebase web app values:
 
-## Learn More
+```bash
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+NEXT_PUBLIC_APP_URL=
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
+NEXT_PUBLIC_GA_MEASUREMENT_ID=
+STRIPE_SECRET_KEY=
+STRIPE_PRICE_PRO=
+STRIPE_PRICE_COACH=
+```
 
-To learn more about Next.js, take a look at the following resources:
+When these values are present, uploads are sent to Firebase Storage and analysis
+records are written to the `resumeAnalyses` Firestore collection. Without them,
+the app still works locally and stores the latest analysis in browser storage.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app is configured for Vercel with `vercel.json`.
 
-## Deploy on Vercel
+```bash
+npm run build
+npx vercel deploy --prod
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add the Firebase environment variables in Vercel Project Settings before using
+production Firebase persistence.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add Stripe variables before enabling paid plans:
+
+- `STRIPE_SECRET_KEY`
+- `STRIPE_PRICE_PRO`
+- `STRIPE_PRICE_COACH`
+
+Add `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` for cookie-light Plausible analytics, or
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` for GA tracking with anonymized IP, disabled ad
+signals, and no resume content or user-entered text in event payloads.
+
+Tracked events:
+
+- `homepage_cta_click`
+- `upload_started`
+- `upload_completed`
+- `pricing_visit`
+- `pricing_plan_click`
+- `checkout_click`
+- `checkout_redirect`
